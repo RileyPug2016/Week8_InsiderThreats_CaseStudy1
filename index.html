@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation Into Theft of Intellectual Property from GE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+        .question-choice {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .question-choice.correct {
+            background-color: #D1FAE5; /* green-100 */
+            border-color: #10B981; /* green-500 */
+            color: #065F46; /* green-800 */
+        }
+        .question-choice.incorrect {
+            background-color: #FEE2E2; /* red-100 */
+            border-color: #EF4444; /* red-500 */
+            color: #991B1B; /* red-800 */
+        }
+        .question-choice.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        /* Style for the answer text fade-in */
+        .answer-text {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+
+    <div id="presentation-container" class="w-full max-w-4xl bg-white rounded-2xl shadow-lg overflow-hidden">
+        <!-- Suggestion 1: Progress Bar -->
+        <div class="w-full bg-gray-200 h-2">
+            <div id="progress-bar" class="bg-blue-600 h-2 rounded-tr-xl" style="width: 0%; transition: width 0.3s ease-out;"></div>
+        </div>
+
+        <div class="p-8 md:p-12 min-h-[600px] flex flex-col justify-center">
+
+            <!-- Slide 0: Title Page -->
+            <div id="slide-0" class="slide active">
+                <div class="text-center">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 leading-tight">Investigation Into Theft of Intellectual Property from GE</h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">A case study on insider threats leading to two guilty pleas.</p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 text-left">
+                        <p class="text-gray-700 leading-relaxed">Jean Patrice Delia pleaded guilty to conspiring to steal trade secrets from General Electric Company (GE). The investigation showed that Delia and partner Sernas stole elements of a computer program and mathematical model that GE used to expertly calibrate the turbines used in power plants. Because of their expertise, power plant operators from all over the world hired GE’s performance engineers to help their turbines achieve peak performance for the climate and conditions in which they were installed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 1: Fact 1 -->
+            <div id="slide-1" class="slide">
+                <h2 class="text-sm font-semibold text-blue-600 uppercase mb-2">FACT 1</h2>
+                <div class="space-y-6">
+                    <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200">Delia worked as a GE performance engineer for eight years, took a sabbatical in 2008 to study and returned in 2011.</p>
+                    <div class="flex items-center bg-gray-50 p-4 rounded-lg">
+                         <svg class="w-8 h-8 text-gray-500 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-lg font-medium text-gray-800">Delia was a long-term, trusted employee.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Fact 2 -->
+            <div id="slide-2" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75v6.75m0 0l-3-3m3 3l3-3m-8.25 6a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 2</h2>
+                </div>
+                 <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">Delia began downloading thousands of files from the company’s system, including ones that contained trade secrets.</p>
+
+                <div class="space-y-8">
+                    <!-- Multiple Choice Question -->
+                    <div class="multiple-choice-question" data-answer="The Malicious User">
+                        <h3 class="font-semibold text-lg mb-3">What type of Insider was Delia?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="question-choice border border-gray-300 p-4 rounded-lg hover:bg-gray-100">The Malicious User</div>
+                            <div class="question-choice border border-gray-300 p-4 rounded-lg hover:bg-gray-100">The Careless User</div>
+                            <div class="question-choice border border-gray-300 p-4 rounded-lg hover:bg-gray-100">The Accidental User</div>
+                            <div class="question-choice border border-gray-300 p-4 rounded-lg hover:bg-gray-100">The Victimised User</div>
+                        </div>
+                    </div>
+                    <!-- Single Choice Question -->
+                    <div class="single-choice-question">
+                        <h3 class="font-semibold text-lg mb-3">What was his motivation?</h3>
+                        <div class="flex items-center gap-4">
+                            <button class="reveal-answer bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-opacity duration-300">Reveal Answer</button>
+                            <!-- Suggestion 2: Enhanced Answer -->
+                            <p class="answer-text hidden opacity-0 flex items-center gap-2 text-lg text-green-700 font-medium">
+                                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Financial Gain
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Fact 3 -->
+            <div id="slide-3" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 3</h2>
+                </div>
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">He then uploaded the files to the cloud or sent them to private email addresses.</p>
+                <!-- Single Choice Question -->
+                <div class="single-choice-question">
+                    <h3 class="font-semibold text-lg mb-3">What signals/signs were available for investigation?</h3>
+                    <div class="flex items-center gap-4">
+                        <button class="reveal-answer bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-opacity duration-300">Reveal Answer</button>
+                        <!-- Suggestion 2: Enhanced Answer -->
+                        <p class="answer-text hidden opacity-0 flex items-center gap-2 text-lg text-green-700 font-medium">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Excessive outbound traffic both in data and bandwidth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Fact 4 -->
+            <div id="slide-4" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.003c0 1.113.285 2.16.786 3.07m0 0a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493M3.375 21c0-1.113.285-2.16.786-3.07M3.375 21v.003c0 1.113.285 2.16.786 3.07m0 0a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493m-3.07-3.07c-1.113 0-2.16-.285-3.07-.786m-3.07-3.07A9.337 9.337 0 003.375 21m0 0c0 1.113.285 2.16.786 3.07M6.105 18.04a9.337 9.337 0 01-2.73-4.524m5.67 4.524c-1.113 0-2.16-.285-3.07-.786m3.07.786a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493m-3.07-3.07c-1.113 0-2.16-.285-3.07-.786m-3.07-3.07A9.337 9.337 0 006.105 18.04z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 4</h2>
+                </div>
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">Delia also convinced an employee within the IT department to grant him access to files that he had no legitimate reason to see.</p>
+                 <!-- Single Choice Question -->
+                 <div class="single-choice-question">
+                    <h3 class="font-semibold text-lg mb-3">What type of Insider was the employee?</h3>
+                    <div class="flex items-center gap-4">
+                        <button class="reveal-answer bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-opacity duration-300">Reveal Answer</button>
+                        <!-- Suggestion 2: Enhanced Answer -->
+                        <p class="answer-text hidden opacity-0 flex items-center gap-2 text-lg text-green-700 font-medium">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            The Victimised User
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Fact 5 -->
+            <div id="slide-5" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 5</h2>
+                </div>
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">Those files contained the proposals and cost models GE used to bid on new work and contracts.</p>
+                 <!-- Single Choice Question -->
+                 <div class="single-choice-question">
+                    <h3 class="font-semibold text-lg mb-3">What made this data valuable enough to steal?</h3>
+                    <div class="flex items-center gap-4">
+                        <button class="reveal-answer bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-opacity duration-300">Reveal Answer</button>
+                        <!-- Suggestion 2: Enhanced Answer -->
+                        <p class="answer-text hidden opacity-0 flex items-center gap-2 text-base sm:text-lg text-green-700 font-medium">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Enabled Delia to quote on the same jobs as GE but come in slightly cheaper to win the contract.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Fact 6 -->
+            <div id="slide-6" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 6</h2>
+                </div>
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">In May 2012, GE learned they had an unknown competitor on a bid to service a major power plant in Saudi Arabia. It was a company registered to Delia.</p>
+                 <!-- Single Choice Question -->
+                 <div class="single-choice-question">
+                    <h3 class="font-semibold text-lg mb-3">Which are the additional signs of an Insider attack?</h3>
+                    <div class="flex items-center gap-4">
+                        <button class="reveal-answer bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-opacity duration-300">Reveal Answer</button>
+                        <!-- Suggestion 2: Enhanced Answer -->
+                        <p class="answer-text hidden opacity-0 flex items-center gap-2 text-base sm:text-lg text-green-700 font-medium">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Unusual competition on a bid that required specialised knowledge usually exclusive to GE.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Fact 7 -->
+            <div id="slide-7" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 7</h2>
+                </div>
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-blue-50 p-6 rounded-lg border border-blue-200 mb-8">The FBI still had to prove it was Delia and Sernas. The FBI arrested Sernas and found he was traveling on company business, carrying a company laptop that had the GE trade secret files on it.</p>
+                <div class="flex items-center bg-gray-50 p-4 rounded-lg">
+                    <svg class="w-8 h-8 text-gray-500 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <p class="text-lg font-medium text-gray-800">The investigation required concrete digital evidence found on company hardware.</p>
+                </div>
+            </div>
+
+            <!-- Slide 8: Fact 8 -->
+            <div id="slide-8" class="slide">
+                <div class="flex items-center gap-3 mb-2">
+                    <!-- Suggestion 3: Thematic Icon -->
+                    <svg class="w-5 h-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <h2 class="text-sm font-semibold text-blue-600 uppercase">FACT 8</h2>
+                </div>
+                <!-- Suggestion 4: Splitting slide 8 -->
+                <p class="text-xl sm:text-2xl text-gray-700 leading-relaxed bg-red-50 p-6 rounded-lg border border-red-200 mb-8">None of this was detected by GE’s cyber security systems. It was only picked up once GE lost a few bids.</p>
+                <div class="flex items-center bg-gray-50 p-4 rounded-lg">
+                    <svg class="w-8 h-8 text-gray-500 mr-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+                    </svg>
+                    <p class="text-lg font-medium text-gray-800">The breach was discovered through business losses, not security alerts.</p>
+                </div>
+            </div>
+
+            <!-- Suggestion 5: New Summary Slide -->
+            <div id="slide-9" class="slide">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Summary of Red Flags</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75v6.75m0 0l-3-3m3 3l3-3m-8.25 6a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+                        <span class="text-lg text-gray-700"><b>Excessive Downloads:</b> Large volumes of data being downloaded by a single user.</span>
+                    </li>
+                    <li class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" /></svg>
+                        <span class="text-lg text-gray-700"><b>Unusual Data Transfers:</b> Uploading files to personal cloud storage or private email.</span>
+                    </li>
+                    <li class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.003c0 1.113.285 2.16.786 3.07m0 0a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493M3.375 21c0-1.113.285-2.16.786-3.07M3.375 21v.003c0 1.113.285 2.16.786 3.07m0 0a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493m-3.07-3.07c-1.113 0-2.16-.285-3.07-.786m-3.07-3.07A9.337 9.337 0 003.375 21m0 0c0 1.113.285 2.16.786 3.07M6.105 18.04a9.337 9.337 0 01-2.73-4.524m5.67 4.524c-1.113 0-2.16-.285-3.07-.786m3.07.786a9.337 9.337 0 004.121.952 4.125 4.125 0 007.533-2.493m-3.07-3.07c-1.113 0-2.16-.285-3.07-.786m-3.07-3.07A9.337 9.337 0 006.105 18.04z" /></svg>
+                        <span class="text-lg text-gray-700"><b>Privilege Escalation:</b> Requesting access to sensitive files outside of normal job duties (social engineering).</span>
+                    </li>
+                    <li class="flex items-start bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <svg class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+                        <span class="text-lg text-gray-700"><b>Unexpected Competition:</b> A new, unknown competitor suddenly appearing with inside knowledge on bids.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Suggestion 4: New Conclusion Slide -->
+            <div id="slide-10" class="slide">
+                <div class="text-center">
+                    <svg class="w-16 h-16 text-blue-600 mx-auto mb-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    </svg>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Case Conclusion</h2>
+                    <p class="text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto">This case highlights the critical importance of monitoring internal data access and network traffic to detect insider threats <strong>before</strong> they cause significant business damage.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="w-full max-w-4xl mt-6 flex justify-between items-center">
+        <span id="slide-counter" class="text-sm text-gray-500 font-medium"></span>
+        <div class="flex gap-3">
+            <button id="prev-btn" class="bg-white border border-gray-300 text-gray-700 px-5 py-2.5 rounded-lg hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed">Previous</button>
+            <button id="next-btn" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700">Next</button>
+            <button id="restart-btn" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 hidden">Restart</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            const progressBar = document.getElementById('progress-bar'); // Suggestion 1
+
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            const updateButtons = () => {
+                // First page (title slide)
+                if (currentSlide === 0) {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'inline-block';
+                    nextBtn.textContent = 'Start';
+                    restartBtn.style.display = 'none';
+                } 
+                // Last page
+                else if (currentSlide === totalSlides - 1) {
+                    prevBtn.style.display = 'inline-block';
+                    nextBtn.style.display = 'none';
+                    restartBtn.style.display = 'inline-block';
+                } 
+                // In between pages
+                else {
+                    prevBtn.style.display = 'inline-block';
+                    nextBtn.style.display = 'inline-block';
+                    nextBtn.textContent = 'Next';
+                    restartBtn.style.display = 'none';
+                }
+                slideCounter.textContent = `Page ${currentSlide + 1} of ${totalSlides}`;
+            };
+
+            const showSlide = (index) => {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                });
+                if (slides[index]) {
+                    slides[index].classList.add('active');
+                }
+                currentSlide = index;
+                updateButtons();
+
+                // Suggestion 1: Update progress bar
+                // (currentSlide / (totalSlides - 1)) gives a 0-1 ratio
+                const progressPercentage = totalSlides > 1 ? (currentSlide / (totalSlides - 1)) * 100 : 0;
+                progressBar.style.width = `${progressPercentage}%`;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            restartBtn.addEventListener('click', () => {
+                showSlide(0);
+
+                // Suggestion 6: Reset multiple choice questions
+                document.querySelectorAll('.multiple-choice-question').forEach(q => {
+                    q.querySelectorAll('.question-choice').forEach(c => {
+                        c.classList.remove('correct', 'incorrect', 'disabled');
+                    });
+                });
+
+                // Suggestion 6: Reset reveal answer questions
+                document.querySelectorAll('.single-choice-question').forEach(q => {
+                    const revealBtn = q.querySelector('.reveal-answer');
+                    const answerText = q.querySelector('.answer-text');
+                    
+                    answerText.classList.add('hidden', 'opacity-0');
+                    revealBtn.classList.remove('hidden', 'opacity-0');
+                    revealBtn.removeAttribute('disabled');
+                });
+            });
+
+            // Handle multiple choice questions
+            document.querySelectorAll('.multiple-choice-question').forEach(question => {
+                const choices = question.querySelectorAll('.question-choice');
+                const correctAnswer = question.dataset.answer;
+
+                choices.forEach(choice => {
+                    choice.addEventListener('click', () => {
+                        // Prevent re-answering
+                        if (question.querySelector('.disabled')) return;
+
+                        choices.forEach(c => c.classList.add('disabled'));
+
+                        if (choice.textContent.trim() === correctAnswer) {
+                            choice.classList.add('correct');
+                        } else {
+                            choice.classList.add('incorrect');
+                            // Highlight the correct one
+                            choices.forEach(c => {
+                                if (c.textContent.trim() === correctAnswer) {
+                                    c.classList.add('correct');
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+
+            // Handle single choice (reveal) questions
+            document.querySelectorAll('.single-choice-question').forEach(question => {
+                const revealBtn = question.querySelector('.reveal-answer');
+                const answerText = question.querySelector('.answer-text');
+
+                // Suggestion 2: Enhanced reveal logic
+                revealBtn.addEventListener('click', () => {
+                    revealBtn.classList.add('opacity-0');
+                    revealBtn.setAttribute('disabled', 'true');
+
+                    setTimeout(() => {
+                        revealBtn.classList.add('hidden');
+                        answerText.classList.remove('hidden');
+                        // Use a tiny timeout to allow the 'hidden' class to be removed before starting the transition
+                        setTimeout(() => answerText.classList.remove('opacity-0'), 10); 
+                    }, 300); // Match button fade-out duration
+                });
+            });
+            
+            // Initial setup
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
+
